@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGest - Gestion d'École</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-bg: #ecf0f1;
+            --text-color: #333;
+            --sidebar-width: 250px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background-color: #f5f6fa;
+            color: var(--text-color);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-align: center;
+            color: var(--secondary-color);
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 15px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--secondary-color);
+            transform: translateX(5px);
+        }
+
+        .nav-links i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-title {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .card-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .card-icon {
+            float: right;
+            font-size: 24px;
+            color: var(--secondary-color);
+        }
+
+        /* Tables */
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #2980b9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        tr:hover {
+            background-color: #f5f6fa;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                padding: 10px;
+            }
+            
+            .logo, .nav-links span {
+                display: none;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="logo">EduGest</div>
+        <ul class="nav-links">
+            <li><a href="#" class="active"><i>📊</i> <span>Tableau de bord</span></a></li>
+            <li><a href="#"><i>👨‍🎓</i> <span>Étudiants</span></a></li>
+            <li><a href="#"><i>👩‍🏫</i> <span>Professeurs</span></a></li>
+            <li><a href="#"><i>📚</i> <span>Cours</span></a></li>
+            <li><a href="#"><i>📅</i> <span>Emploi du temps</span></a></li>
+            <li><a href="#"><i>💰</i> <span>Finances</span></a></li>
+            <li><a href="#"><i>📝</i> <span>Notes & Évaluations</span></a></li>
+            <li><a href="#"><i>📢</i> <span>Communications</span></a></li>
+            <li><a href="#"><i>⚙️</i> <span>Paramètres</span></a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <div class="header">
+            <h1>Tableau de bord</h1>
+            <div class="user-info">
+                <span>Administrateur</span>
+                <div class="avatar">A</div>
+            </div>
+        </div>
+
+        <!-- Dashboard Cards -->
+        <div class="dashboard-cards">
+            <div class="card">
+                <div class="card-icon">👨‍🎓</div>
+                <div class="card-title">Total Étudiants</div>
+                <div class="card-value">1,245</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">👩‍🏫</div>
+                <div class="card-title">Total Professeurs</div>
+                <div class="card-value">87</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">📚</div>
+                <div class="card-title">Cours Actifs</div>
+                <div class="card-value">42</div>
+            </div>
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <div class="card-title">Revenus Mensuels</div>
+                <div class="card-value">45,200 €</div>
+            </div>
+        </div>
+
+        <!-- Recent Students Table -->
+        <div class="table-container">
+            <div class="table-header">
+                <h2>Derniers Étudiants Inscrits</h2>
+                <button class="btn">+ Nouvel Étudiant</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Prénom</th>
+                        <th>Classe</th>
+                        <th>Date d'inscription</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Martin</td>
+                        <td>Sophie</td>
+                        <td>Terminale S</td>
+                        <td>15/09/2024</td>
+                        <td><span class="status status-active">Actif</span></td>
+                        <td>
+                            <button class="btn" style="padding: 5px 10px; font-size: 12px;">Voir</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Dubois</td>
+                        <td>Thomas</td>
+                        <td>Première L</td>
+                        <td>14/09/2024</td>
+                        <td><span class="status status-active">Actif</span></td>
+                        <td>
+                            <button class="btn" style="padding: 5px 10px; font-size: 12px;">Voir</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Leroy</td>
+                        <td>Julie</td>
+                        <td>Seconde</td>
+                        <td>13/09/2024</td>
+                        <td><span class="status status-inactive">Inactif</span></td>
+                        <td>
+                            <button class="btn" style="padding: 5px 10px; font-size: 12px;">Voir</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Moreau</td>
+                        <td>Alexandre</td>
+                        <td>Terminale ES</td>
+                        <td>12/09/2024</td>
+                        <td><span class="status status-active">Actif</span></td>
+                        <td>
+                            <button class="btn" style="padding: 5px 10px; font-size: 12px;">Voir</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Petit</td>
+                        <td>Camille</td>
+                        <td>Première S</td>
+                        <td>11/09/2024</td>
+                        <td><span class="status status-active">Actif</span></td>
+                        <td>
+                            <button class="btn" style="padding: 5px 10px; font-size: 12px;">Voir</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Upcoming Events -->
+        <div class="table-container">
+            <div class="table-header">
+                <h2>Événements à Venir</h2>
+                <button class="btn">+ Nouvel Événement</button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Événement</th>
+                        <th>Date</th>
+                        <th>Lieu</th>
+                        <th>Participants</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Réunion Parents-Professeurs</td>
+                        <td>25/09/2024</td>
+                        <td>Salle des Fêtes</td>
+                        <td>150</td>
+                        <td><span class="status status-active">Confirmé</span></td>
+                    </tr>
+                    <tr>
+                        <td>Conseil de Classe - Terminale</td>
+                        <td>28/09/2024</td>
+                        <td>Salle 101</td>
+                        <td>25</td>
+                        <td><span class="status status-active">Confirmé</span></td>
+                    </tr>
+                    <tr>
+                        <td>Sortie Scolaire - Musée</td>
+                        <td>05/10/2024</td>
+                        <td>Musée des Sciences</td>
+                        <td>45</td>
+                        <td><span class="status status-inactive">En attente</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Simple interaction for demonstration
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Update header title based on navigation
+                const sectionName = this.querySelector('span').textContent;
+                document.querySelector('.header h1').textContent = sectionName;
+            });
+        });
+
+        // Add some interactivity to buttons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                if (this.textContent.includes('Nouvel')) {
+                    alert('Fonctionnalité de création à implémenter');
+                } else if (this.textContent.includes('Voir')) {
+                    alert('Détails de l\'élément à afficher');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
